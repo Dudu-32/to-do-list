@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>To-do App</title>
+            <link rel="icon" href="/favicon_io/favicon.ico">
+
+        <!-- Povezivanje CSS fajla -->
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="logo-ma">MA</div>
+        <div class="app">
+            <h1 class="app-title">To-Do App</h1>
+
+            <div class="progress-card">
+                <div class="progress-top">
+                    <span class="progress-label">Keep up the good work!</span>
+                    <div class="progress-badge" aria-live="polite">
+                        <span id="taskDoneCount">0</span> / <span id="taskTotalCount">0</span>
+                    </div>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="row task-form">
+                <div class="datetime-wrap" id="datetimeWrap">
+                    <button
+                        type="button"
+                        id="taskTimeTrigger"
+                        class="datetime-trigger"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
+                        aria-controls="datetimePicker"
+                    >
+                        Datum i vreme
+                    </button>
+                    <input type="hidden" id="taskTime" />
+                    <div class="datetime-picker" id="datetimePicker" role="dialog" aria-label="Datum i vreme" hidden>
+                        <div class="picker-body">
+                            <label class="picker-label" for="pickerDate">Datum</label>
+                            <input type="date" id="pickerDate" class="picker-date-input" />
+                            <label class="picker-label" for="pickerHour">Vreme</label>
+                            <div class="picker-time-row">
+                                <input type="number" id="pickerHour" class="picker-time-input" min="0" max="23" value="0" aria-label="Sat" />
+                                <span class="picker-time-sep">:</span>
+                                <input type="number" id="pickerMinute" class="picker-time-input" min="0" max="59" value="0" aria-label="Minut" />
+                            </div>
+                        </div>
+                        <button type="button" id="pickerConfirm" class="picker-confirm-btn">CONFIRM</button>
+                    </div>
+                </div>
+                <input id="taskInput" type="text" placeholder="Dodaj novi zadatak..." />
+                <button type="button" id="addBtn" class="add-btn" aria-label="Dodaj zadatak">+</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </div>
+        <div class="quote">
+                <blockquote class="quote-text">
+                When you look annoyed all the time, people think that you're busy.
+                </blockquote>
+        </div>
+        <script src="script.js" defer></script>
+    </body>
+</html>
